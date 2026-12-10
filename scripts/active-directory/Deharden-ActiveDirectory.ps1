@@ -23,7 +23,7 @@
       Set-ExecutionPolicy -Scope Process Bypass -Force
 
       # Step A (only if the server is not a domain controller yet):
-      .\Deharden-ActiveDirectory.ps1 -NewForest lab.local
+      .\Deharden-ActiveDirectory.ps1 -NewForest lab.local [-DsrmPassword '...']
           installs AD DS, creates the forest and REBOOTS the server.
 
       # Step B (on the domain controller, after the reboot):
@@ -46,6 +46,7 @@ param(
     [switch]$Force,
     [switch]$Undo,
     [string]$NewForest,                 # e.g. lab.local -> promote this server first
+    [string]$DsrmPassword,              # optional, for an unattended -NewForest (else it asks)
     [string]$AsrepUser   = 'jsmith',    # AS-REP roasting target
     [string]$AsrepPass   = 'Butterfly1',
     [string]$ServiceUser = 'svc_sql',   # Kerberoasting target
@@ -108,7 +109,8 @@ if ($NewForest) {
     Write-Host "Promoting this server to the first domain controller of '$NewForest'." -ForegroundColor Yellow
     Write-Host "Give the VM a fixed IP before you continue (a DC should not use DHCP)." -ForegroundColor Yellow
     Write-Host "The local Administrator becomes the DOMAIN Administrator (same password)." -ForegroundColor Yellow
-    $dsrm = Read-Host "Directory Services Restore Mode (DSRM) password" -AsSecureString
+    if ($DsrmPassword) { $dsrm = ConvertTo-SecureString $DsrmPassword -AsPlainText -Force }
+    else { $dsrm = Read-Host "Directory Services Restore Mode (DSRM) password" -AsSecureString }
     $netbios = ($NewForest.Split('.')[0]).ToUpper()
     Install-WindowsFeature AD-Domain-Services -IncludeManagementTools | Out-Null
     Import-Module ADDSDeployment

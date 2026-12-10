@@ -87,6 +87,15 @@ export DOM=lab.local           # <-- the domain you created
 sudo ntpdate $DC               # package ntpsec-ntpdate on Kali
 ```
 
+> [!TIP]
+> If `hashcat` reports **no devices** (common inside a VM), install a CPU OpenCL runtime once:
+> `sudo apt install pocl-opencl-icd`. `john` works without it.
+
+> [!NOTE]
+> **Non-English Windows.** On a Spanish install the built-in accounts are `Administrador` and
+> `Invitado`, and Domain Admins is `Admins. del dominio`. The script works by SID, and this guide uses
+> the SID (`<domain SID>-512`) where a group name would otherwise break.
+
 ---
 
 ## 1. Discover the domain users
@@ -150,6 +159,8 @@ enough.
   Set-ADUser -Identity svc_sql -KerberosEncryptionType AES128,AES256
   Set-ADAccountPassword -Identity svc_sql -Reset     # 25+ random characters
   ```
+  AD rejects a new password that contains the account name (`svc`, `sql`, `jsmith`) when complexity
+  is on, so generate a truly random one.
   Kerberoasting itself cannot be switched off: it is how Kerberos works. The fix is to make the
   ticket worthless.
 - ✅ **Re-test:** `GetUserSPNs` still returns a ticket, but now it is `$krb5tgs$18$` (AES256,

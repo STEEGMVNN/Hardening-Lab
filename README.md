@@ -6,7 +6,7 @@
 
 Deliberately misconfigure a throwaway VM, watch how an attacker would exploit each flaw, then harden it back — one control at a time.
 
-![Platform](https://img.shields.io/badge/platform-Ubuntu%20Desktop%20%7C%20Windows%20Server%202019-1f6feb)
+![Platform](https://img.shields.io/badge/platform-Ubuntu%20%7C%20Windows%20Server%20%7C%20Windows%2011%20%7C%20Active%20Directory-1f6feb)
 ![Shell](https://img.shields.io/badge/scripts-Bash%20%7C%20PowerShell-7ee3a7)
 ![License](https://img.shields.io/badge/license-MIT-brightgreen)
 ![Use](https://img.shields.io/badge/use-isolated%20lab%20VMs%20only-b42318)
@@ -43,6 +43,7 @@ and you watch the consequence disappear. That's hardening you actually remember.
 | 🐧 **Ubuntu Desktop** (24.04 / 22.04) | [`scripts/ubuntu/deharden-ubuntu.sh`](scripts/ubuntu/deharden-ubuntu.sh) | [docs/ubuntu-desktop.md](docs/ubuntu-desktop.md) |
 | 🪟 **Windows Server 2019** | [`scripts/windows-server-2019/Deharden-WindowsServer2019.ps1`](scripts/windows-server-2019/Deharden-WindowsServer2019.ps1) | [docs/windows-server-2019.md](docs/windows-server-2019.md) |
 | 🪟 **Windows 11** (Pro / Enterprise) | [`scripts/windows-11/Deharden-Windows11.ps1`](scripts/windows-11/Deharden-Windows11.ps1) | [docs/windows-11.md](docs/windows-11.md) |
+| 🏢 **Active Directory** (Windows Server 2019 DC) | [`scripts/active-directory/Deharden-ActiveDirectory.ps1`](scripts/active-directory/Deharden-ActiveDirectory.ps1) | [docs/active-directory.md](docs/active-directory.md) |
 
 > More systems may be added over time. Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -79,6 +80,7 @@ Then follow the guide for your target system:
 - **Ubuntu Desktop** → [docs/ubuntu-desktop.md](docs/ubuntu-desktop.md)
 - **Windows Server 2019** → [docs/windows-server-2019.md](docs/windows-server-2019.md)
 - **Windows 11** → [docs/windows-11.md](docs/windows-11.md)
+- **Active Directory** → [docs/active-directory.md](docs/active-directory.md)
 
 First time setting up the VMs? Start with **[docs/lab-setup.md](docs/lab-setup.md)** — it covers the
 recommended topology (an attacker box plus the victim VMs), the Host-Only network, and snapshots.
@@ -94,7 +96,8 @@ Hardening-Lab/
 │   ├── lab-setup.md              ← build the isolated VM lab
 │   ├── ubuntu-desktop.md         ← run → exploit → harden (Linux)
 │   ├── windows-server-2019.md    ← run → exploit → harden (Windows Server)
-│   └── windows-11.md             ← run → exploit → harden (Windows endpoint)
+│   ├── windows-11.md             ← run → exploit → harden (Windows endpoint)
+│   └── active-directory.md       ← run → exploit → harden (AS-REP roasting, Kerberoasting)
 └── scripts/
     ├── ubuntu/
     │   ├── deharden-ubuntu.sh
@@ -102,8 +105,10 @@ Hardening-Lab/
     │       └── usr.sbin.apache2     ← sample profile for the AppArmor exercise
     ├── windows-server-2019/
     │   └── Deharden-WindowsServer2019.ps1
-    └── windows-11/
-        └── Deharden-Windows11.ps1
+    ├── windows-11/
+    │   └── Deharden-Windows11.ps1
+    └── active-directory/
+        └── Deharden-ActiveDirectory.ps1
 ```
 
 ## Who this is for

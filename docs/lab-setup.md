@@ -12,10 +12,11 @@ is that you can break things freely and roll back in seconds.
 
 | Role | Suggested OS | Purpose |
 | --- | --- | --- |
-| **Attacker** | Kali Linux (or any distro with `nmap`, `hydra`, `john`, `hashcat`, `netexec`) | Runs the "exploit" commands from each guide |
+| **Attacker** | Kali Linux (or any distro with `nmap`, `hydra`, `john`, `hashcat`, `netexec`, `impacket`) | Runs the "exploit" commands from each guide |
 | **Victim — Linux** | Ubuntu Desktop 24.04 / 22.04 | Target for [docs/ubuntu-desktop.md](ubuntu-desktop.md) |
 | **Victim — Windows Server** | Windows Server 2019 | Target for [docs/windows-server-2019.md](windows-server-2019.md) |
 | **Victim — Windows endpoint** | Windows 11 (Pro / Enterprise) | Target for [docs/windows-11.md](windows-11.md) |
+| **Victim — Domain controller** | Windows Server 2019 promoted to DC (use its own VM or a clone) | Target for [docs/active-directory.md](active-directory.md) |
 
 You don't need all three at once. A single victim VM plus an attacker box is enough to work through
 one guide.
@@ -47,6 +48,7 @@ Both scripts also keep their own backups so you can undo by hand if you prefer:
 | --- | --- | --- |
 | Ubuntu | `/root/deharden-backups-<date>/` | `/var/log/deharden-lab.log` |
 | Windows | `C:\deharden-backups-<date>\` (incl. `secpol-BEFORE.cfg`) | `C:\deharden-lab.log` |
+| Active Directory | `C:\deharden-backups-<date>\auditpol-BEFORE.csv` (or run the script with `-Undo`) | `C:\deharden-lab.log` |
 
 ## Suggested workflow
 
@@ -66,3 +68,4 @@ Ready? Pick a target:
 - 🐧 [Ubuntu Desktop guide](ubuntu-desktop.md)
 - 🪟 [Windows Server 2019 guide](windows-server-2019.md)
 - 🪟 [Windows 11 guide](windows-11.md)
+- 🏢 [Active Directory guide](active-directory.md)

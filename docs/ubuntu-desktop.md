@@ -276,4 +276,4 @@ exploit, then fix it by **upgrading** (not deleting) so the service stays up but
 For each row: **exploit → harden → re-run the exact same attack and confirm it fails.** Restore the
 `fresh` snapshot before the next session so you always start from a known state.
 
-➡️ Next target: [Windows Server 2019 guide](windows-server-2019.md)
+➡️ Other targets: [Windows Server 2019 guide](windows-server-2019.md) · [Windows 11 guide](windows-11.md) · [Active Directory guide](active-directory.md)

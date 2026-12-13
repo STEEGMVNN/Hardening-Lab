@@ -39,6 +39,7 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 
 # Step A (once): create the forest. The server REBOOTS at the end.
 .\Deharden-ActiveDirectory.ps1 -NewForest lab.local      # asks for a DSRM password
+# .\Deharden-ActiveDirectory.ps1 -NewForest lab.local -DsrmPassword 'Lab-Dsrm-2026!'   # unattended
 
 # Step B: log in again as LAB\Administrator and seed the weaknesses
 Set-ExecutionPolicy -Scope Process Bypass -Force
@@ -54,6 +55,9 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 > is the fastest way to start again.
 
 - **Backup:** `C:\deharden-backups-<date>\auditpol-BEFORE.csv` · **Log:** `C:\deharden-lab.log`
+- **What `-Undo` does:** deletes the six accounts listed below and restores the audit policy from the
+  oldest `auditpol-BEFORE.csv` it finds (if there is none, it turns 4768 / 4769 auditing back on). It
+  does not demote the DC: restore the snapshot taken before step A for that.
 - **Accounts it creates** (parameters `-AsrepUser`, `-AsrepPass`, `-ServiceUser`, `-ServicePass`
   let you rename them):
 
@@ -108,6 +112,7 @@ sudo ntpdate $DC               # package ntpsec-ntpdate on Kali
   ```
 - 🟢 **Harden:** user names are not secret, so the defence is in the next rows: no account may leak
   crackable material to someone who only knows its name.
+- ✅ **Re-test:** nothing to re-test here. Keep `users.txt`: the re-test of row 2 uses it.
 
 ## 2. No Kerberos pre-authentication → AS-REP roasting ⭐
 
@@ -221,3 +226,11 @@ enough.
 | 3 | SPN on a user with a weak password and RC4 | `GetUserSPNs` + `hashcat -m 13100` | gMSA or 25+ random chars, AES only |
 | 4 | Service account in Domain Admins | `nxc smb ... (Pwn3d!)` | least privilege |
 | 5 | No 4768 / 4769 auditing | attack leaves no trace | audit both, hunt `PreAuthType 0` and `0x17` |
+
+## Suggested loop
+
+Start with row 5 (turn auditing on), then for rows 2 to 4: **exploit → harden → re-run the exact same
+attack and confirm it fails.** Restore the clean-DC snapshot (or run `-Undo`) before the next session
+so you always start from a known state.
+
+➡️ Other targets: [Windows Server 2019 guide](windows-server-2019.md) · [Windows 11 guide](windows-11.md) · [Ubuntu Desktop guide](ubuntu-desktop.md)

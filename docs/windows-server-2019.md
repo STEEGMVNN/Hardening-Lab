@@ -260,4 +260,4 @@ of scope for this lab.
 For each row: **exploit → harden → re-run the exact same attack and confirm it fails.** Restore the
 `fresh` snapshot before the next session so you always start from a known state.
 
-➡️ Other target: [Ubuntu Desktop guide](ubuntu-desktop.md)
+➡️ Other targets: [Windows 11 guide](windows-11.md) · [Active Directory guide](active-directory.md) · [Ubuntu Desktop guide](ubuntu-desktop.md)

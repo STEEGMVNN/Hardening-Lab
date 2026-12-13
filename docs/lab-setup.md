@@ -18,7 +18,7 @@ is that you can break things freely and roll back in seconds.
 | **Victim — Windows endpoint** | Windows 11 (Pro / Enterprise) | Target for [docs/windows-11.md](windows-11.md) |
 | **Victim — Domain controller** | Windows Server 2019 promoted to DC (use its own VM or a clone) | Target for [docs/active-directory.md](active-directory.md) |
 
-You don't need all three at once. A single victim VM plus an attacker box is enough to work through
+You don't need all of them at once. A single victim VM plus an attacker box is enough to work through
 one guide.
 
 ## Networking
@@ -42,12 +42,12 @@ Snapshots are what make this safe and repeatable.
 3. Run the script, exploit, and harden as the guide describes.
 4. When you want a clean slate, **restore the `fresh` snapshot**.
 
-Both scripts also keep their own backups so you can undo by hand if you prefer:
+Every script also keeps its own backups so you can undo by hand if you prefer:
 
 | System | Backups | Log |
 | --- | --- | --- |
 | Ubuntu | `/root/deharden-backups-<date>/` | `/var/log/deharden-lab.log` |
-| Windows | `C:\deharden-backups-<date>\` (incl. `secpol-BEFORE.cfg`) | `C:\deharden-lab.log` |
+| Windows Server / Windows 11 | `C:\deharden-backups-<date>\` (incl. `secpol-BEFORE.cfg`) | `C:\deharden-lab.log` |
 | Active Directory | `C:\deharden-backups-<date>\auditpol-BEFORE.csv` (or run the script with `-Undo`) | `C:\deharden-lab.log` |
 
 ## Suggested workflow
